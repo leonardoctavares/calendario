@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário ROs 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #eeede8;
+    --text: #1a1a18; --text2: #6b6a64;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.25);
+    --radius-md: 8px; --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg2: #252522; --bg3: #2e2e2b;
+      --text: #e8e6de; --text2: #9c9a92;
+      --border: rgba(255,255,255,0.10); --border2: rgba(255,255,255,0.22);
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; padding: 2rem 1rem 3rem; }
+  header { max-width: 900px; margin: 0 auto 1.25rem; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  header h1 { font-size: 20px; font-weight: 500; }
+  header span { font-size: 12px; color: var(--text2); }
+  .legend { max-width: 900px; margin: 0 auto 1.25rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 10px 16px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { font-size: 11px; color: var(--text2); }
+  .months-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 580px) { .months-grid { grid-template-columns: 1fr; } }
+  .month-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+  .month-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .day-header { font-size: 11px; font-weight: 500; color: var(--text2); text-align: center; padding: 3px 0 7px; }
+  .day-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; line-height: 1; gap: 1px; color: var(--text); border-radius: 50%; cursor: default; position: relative; user-select: none; }
+  .day-cell.other-month { color: var(--border2); pointer-events: none; }
+  .day-cell.weekend-normal { color: var(--text2); }
+  .day-cell.today { background: #185FA5; color: #E6F1FB; font-weight: 500; }
+  .day-cell.ro { background: #E24B4A; color: #FCEBEB; font-weight: 500; cursor: pointer; }
+  .day-cell.ro-range { background: #FCEBEB; color: #A32D2D; cursor: pointer; }
+  .day-cell.voo { background: #534AB7; color: #EEEDFE; font-weight: 500; cursor: pointer; }
+  .day-cell.fds { background: #1D9E75; color: #E1F5EE; font-weight: 500; cursor: pointer; }
+  .day-cell.cvortex { background: var(--bg); color: var(--text); font-weight: 500; border: 1.5px solid var(--border2); cursor: pointer; }
+  .day-cell.ferias { background: #EF9F27; color: #412402; font-weight: 500; cursor: pointer; }
+  .day-cell.ferias-range { background: #FAEEDA; color: #633806; cursor: pointer; }
+  @media (prefers-color-scheme: dark) {
+    .day-cell.ro-range { background: #501313; color: #F7C1C1; }
+    .day-cell.ferias { background: #BA7517; color: #FAEEDA; }
+    .day-cell.ferias-range { background: #412402; color: #FAC775; }
+  }
+  .voo-icon { display: block; line-height: 1; }
+  .tooltip { display: none; position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); background: var(--bg); border: 0.5px solid var(--border2); border-radius: var(--radius-md); padding: 5px 10px; font-size: 11px; font-weight: 500; color: var(--text); white-space: nowrap; z-index: 30; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--border2); }
+  .day-cell:hover .tooltip { display: block; }
+  footer { max-width: 900px; margin: 1.5rem auto 0; font-size: 11px; color: var(--text2); text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Calendário ROs · 2026</h1>
+  <span>Leonardo Tavares · Diretoria de Marketing</span>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#E24B4A"></div><span class="legend-label">RO regional</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FCEBEB;border:1px solid #E24B4A"></div><span class="legend-label">Período RO</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div><span class="legend-label">Voo</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div><span class="legend-label">FDS c/ crianças</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1.5px solid #555"></div><span class="legend-label">CVORTEX</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#EF9F27"></div><span class="legend-label">Férias</span></div>
+  <div class="legend-item" style="gap:4px">
+    <svg width="11" height="11" viewBox="0 0 16 16" fill="#EF9F27"><circle cx="8" cy="8" r="4"/><line x1="8" y1="1" x2="8" y2="3" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="13" x2="8" y2="15" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="1" y1="8" x2="3" y2="8" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="13" y1="8" x2="15" y2="8" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="3.05" y1="3.05" x2="4.46" y2="4.46" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="11.54" y1="11.54" x2="12.95" y2="12.95" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="12.95" y1="3.05" x2="11.54" y2="4.46" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="4.46" y1="11.54" x2="3.05" y2="12.95" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span class="legend-label">Voo manhã</span>
+  </div>
+  <div class="legend-item" style="gap:4px">
+    <svg width="11" height="11" viewBox="0 0 16 16" fill="#AFA9EC"><path d="M13.5 10.5A6 6 0 0 1 5.5 2.5a6.5 6.5 0 1 0 8 8z"/></svg>
+    <span class="legend-label">Voo noturno</span>
+  </div>
+  <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div><span class="legend-label">Hoje</span></div>
+</div>
+
+<div class="months-grid" id="months"></div>
+
+<footer>Passe o mouse sobre as datas marcadas para ver os detalhes</footer>
+
+<script>
+var MONTHS = [
+  { year: 2026, month: 2, name: 'Mar\u00e7o de 2026' },
+  { year: 2026, month: 3, name: 'Abril de 2026' },
+  { year: 2026, month: 4, name: 'Maio de 2026' },
+  { year: 2026, month: 5, name: 'Junho de 2026' },
+];
+var DAYS = ['D','S','T','Q','Q','S','S'];
+var TODAY = new Date(2026, 2, 25);
+
+var SUN = '<svg class="voo-icon" width="9" height="9" viewBox="0 0 16 16" fill="#EF9F27"><circle cx="8" cy="8" r="4"/><line x1="8" y1="1" x2="8" y2="3" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="13" x2="8" y2="15" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="1" y1="8" x2="3" y2="8" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="13" y1="8" x2="15" y2="8" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="3.05" y1="3.05" x2="4.46" y2="4.46" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="11.54" y1="11.54" x2="12.95" y2="12.95" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="12.95" y1="3.05" x2="11.54" y2="4.46" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/><line x1="4.46" y1="11.54" x2="3.05" y2="12.95" stroke="#EF9F27" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var MOON = '<svg class="voo-icon" width="9" height="9" viewBox="0 0 16 16" fill="#AFA9EC"><path d="M13.5 10.5A6 6 0 0 1 5.5 2.5a6.5 6.5 0 1 0 8 8z"/></svg>';
+
+function k(y,m,d) { return y+'-'+m+'-'+d; }
+var dayData = {};
+function mark(y,m,d,type,label,icon) { dayData[k(y,m,d)] = { type: type, label: label, icon: icon||null }; }
+
+mark(2026,2,31,'voo','Voo ida \u00b7 Salvador \u00b7 manh\u00e3','sun');
+mark(2026,3,1,'ro','RO Costa Leste \u00b7 Salvador');
+mark(2026,3,2,'ro-range','Per\u00edodo RO \u00b7 Salvador');
+mark(2026,3,3,'ro-range','Per\u00edodo RO \u00b7 Salvador');
+mark(2026,3,4,'ro-range','Per\u00edodo RO \u00b7 Salvador');
+mark(2026,3,5,'voo','Voo volta \u00b7 Salvador \u00b7 manh\u00e3','sun');
+
+mark(2026,3,7,'voo','Voo ida \u00b7 Belo Horizonte \u00b7 19:30','moon');
+mark(2026,3,8,'ro','RO SP Minas \u00b7 Belo Horizonte');
+mark(2026,3,9,'voo','Voo volta \u00b7 Belo Horizonte \u00b7 manh\u00e3','sun');
+
+mark(2026,3,13,'voo','Voo ida \u00b7 CVORTEX (S\u00e3o Paulo) \u00b7 18:00','moon');
+mark(2026,3,14,'cvortex','CVORTEX');
+mark(2026,3,15,'voo','Voo volta \u00b7 CVORTEX \u00b7 manh\u00e3','sun');
+
+mark(2026,3,17,'ferias','F\u00e9rias');
+mark(2026,3,18,'ferias-range','F\u00e9rias');
+mark(2026,3,19,'ferias-range','F\u00e9rias');
+mark(2026,3,20,'ferias','F\u00e9rias');
+
+mark(2026,4,5,'voo','Voo ida \u00b7 Curitiba \u00b7 manh\u00e3','sun');
+mark(2026,4,6,'ro','RO Centro Sul \u00b7 Curitiba');
+mark(2026,4,7,'ro','RO Centro Sul \u00b7 Curitiba');
+mark(2026,4,8,'voo','Voo volta \u00b7 Curitiba \u00b7 manh\u00e3','sun');
+
+for (var d=29; d<=31; d++) mark(2026,4,d,(d===29||d===31)?'ferias':'ferias-range','F\u00e9rias');
+for (var d=1;  d<=15; d++) mark(2026,5,d,(d===1 ||d===15)?'ferias':'ferias-range','F\u00e9rias');
+
+var fds = [
+  [2026,2,27],[2026,2,28],[2026,2,29],
+  [2026,3,10],[2026,3,11],[2026,3,12],
+  [2026,3,24],[2026,3,25],[2026,3,26],
+  [2026,4,8],[2026,4,9],[2026,4,10],
+  [2026,4,22],[2026,4,23],[2026,4,24],
+  [2026,5,5],[2026,5,6],[2026,5,7]
+];
+fds.forEach(function(a){ if(!dayData[k(a[0],a[1],a[2])]) mark(a[0],a[1],a[2],'fds','FDS com as crian\u00e7as'); });
+
+function renderMonth(cfg) {
+  var year=cfg.year, month=cfg.month, name=cfg.name;
+  var firstDay=new Date(year,month,1).getDay();
+  var daysInMonth=new Date(year,month+1,0).getDate();
+  var daysInPrev=new Date(year,month,0).getDate();
+  var cells='';
+  DAYS.forEach(function(d){ cells+='<div class="day-header">'+d+'</div>'; });
+  for(var i=0;i<firstDay;i++) cells+='<div class="day-cell other-month">'+(daysInPrev-firstDay+1+i)+'</div>';
+  for(var d=1;d<=daysInMonth;d++){
+    var isToday=TODAY.getFullYear()===year&&TODAY.getMonth()===month&&TODAY.getDate()===d;
+    var dow=new Date(year,month,d).getDay();
+    var isWE=dow===0||dow===6;
+    var data=dayData[k(year,month,d)];
+    var cls='day-cell', inner=''+d, tooltip='';
+    if(isToday){ cls+=' today'; }
+    else if(data){
+      cls+=' '+data.type;
+      tooltip='<div class="tooltip">'+data.label+'</div>';
+      if(data.icon==='sun')  inner=d+SUN;
+      if(data.icon==='moon') inner=d+MOON;
+    } else if(isWE){ cls+=' weekend-normal'; }
+    cells+='<div class="'+cls+'">'+inner+tooltip+'</div>';
+  }
+  var total=firstDay+daysInMonth;
+  var trailing=total%7===0?0:7-(total%7);
+  for(var i=1;i<=trailing;i++) cells+='<div class="day-cell other-month">'+i+'</div>';
+  return '<div class="month-card"><div class="month-title">'+name+'</div><div class="cal-grid">'+cells+'</div></div>';
+}
+
+document.getElementById('months').innerHTML=MONTHS.map(renderMonth).join('');
+</script>
+</body>
+</html>
